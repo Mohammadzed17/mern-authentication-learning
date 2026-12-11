@@ -25,7 +25,6 @@ function App(){
         </nav>
       </header>
 
-      
       <Routes>
         <Route path  = "/login" element ={<Login/>}/> 
         <Route path  = "/DashBoard" element ={<DashBoard/>}/> 
