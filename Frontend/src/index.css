@@ -1,0 +1,242 @@
+:root {
+  --bg-canvas: #f4f6fb;
+  --surface-card: #ffffff;
+  --surface-tint: #eef1ff;
+  --ink-primary: #182032;
+  --ink-secondary: #58657d;
+  --indigo: #4338ca;
+  --indigo-hover: #3730a3;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --line-subtle: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* Topbar Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-subtle);
+  padding: 0.9rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+header h1::after {
+  content: "CTX";
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  background-color: var(--amber-soft);
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+}
+
+/* NavLinks */
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--bg-canvas);
+  padding: 0.3rem;
+  border-radius: 12px;
+  border: 1px solid var(--line-subtle);
+}
+
+header nav a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 0.45rem 0.95rem;
+  border-radius: 9px;
+  transition: all 0.18s ease;
+}
+
+header nav a:hover {
+  color: var(--ink-primary);
+  background-color: var(--surface-card);
+}
+
+/* Active Route Link */
+header nav a.active {
+  color: var(--surface-card);
+  background-color: var(--indigo);
+  box-shadow: 0 3px 10px rgba(67, 56, 202, 0.25);
+}
+
+header nav a.active:hover {
+  background-color: var(--indigo-hover);
+}
+
+/* Route View Container */
+header + * {
+  max-width: 1040px;
+  margin: 2.25rem auto;
+  padding: 0 1.5rem;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 0.85rem 1rem;
+  }
+
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  header nav a {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0.5rem;
+  }
+}
+/* Centered Login Card */
+.login-from {
+  max-width: 440px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: var(--surface-card, #ffffff);
+  border: 1px solid var(--line-subtle, #e2e8f0);
+  border-top: 4px solid var(--indigo, #4338ca);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(24, 32, 50, 0.08);
+}
+
+.login-from form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.login-from label {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-primary, #182032);
+}
+
+.login-from input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink-primary, #182032);
+  background-color: var(--bg-canvas, #f4f6fb);
+  border: 1.5px solid var(--line-subtle, #e2e8f0);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.login-from input::placeholder {
+  color: var(--ink-secondary, #58657d);
+  opacity: 0.75;
+}
+
+.login-from input:focus {
+  background-color: var(--surface-card, #ffffff);
+  border-color: var(--indigo, #4338ca);
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+}
+
+/* Optional: if you add a submit button inside <form> */
+.login-from button[type="submit"] {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--indigo, #4338ca);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.login-from button[type="submit"]:hover {
+  background-color: var(--indigo-hover, #3730a3);
+  box-shadow: 0 6px 16px rgba(67, 56, 202, 0.24);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 500px) {
+  .login-from {
+    margin: 1.5rem 1rem;
+    padding: 1.5rem;
+  }
+}
+p {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 1.75rem 2rem;
+  background-color: var(--surface-card, #ffffff);
+  color: var(--ink-primary, #182032);
+  border: 1px solid var(--line-subtle, #e2e8f0);
+  border-left: 5px solid var(--indigo, #4338ca);
+  border-radius: 14px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(24, 32, 50, 0.06);
+}
+.logout-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.logout-btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--amber, #d97706);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #b45309;
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
