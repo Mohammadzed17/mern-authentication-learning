@@ -240,3 +240,81 @@ p {
 .logout-btn:active {
   transform: translateY(0);
 }
+
+
+/* Smooth fade-in for error & loading feedback */
+@keyframes softPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle pulse while checking auth state in header */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.login-error-message {
+  animation: softPopIn 0.22s ease-out;
+}
+
+.login-from button[type="submit"]:disabled {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logout-section {
+  animation: softPopIn 0.25s ease-out;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.logout-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(24, 32, 50, 0.11);
+}
+
+.logout-btn {
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+}
+
+.logout-btn:active {
+  transform: scale(0.98);
+}
+
+header + * p + p {
+  animation: softPopIn 0.28s ease-out;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+header + * p + p:hover {
+  transform: translateY(-1px);
+  border-color: rgba(67, 56, 202, 0.35);
+}
+
+header nav .loading-message {
+  animation: softPulse 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-error-message,
+  .logout-section,
+  .logout-btn,
+  header + * p + p,
+  header nav .loading-message {
+    animation: none;
+    transition: none;
+  }
+}

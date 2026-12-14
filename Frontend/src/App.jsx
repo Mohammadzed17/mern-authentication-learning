@@ -8,7 +8,7 @@ import Profile from "./Profile";
 
 function App(){
 
-  const {isAuthenticated} = useAuth();
+  const {isAuthenticated, loading } = useAuth();
   
 
   return(
@@ -16,12 +16,13 @@ function App(){
       <header>
         <h1> Learning Context Api </h1>
         <nav>
-          {!isAuthenticated && ( <Navigate to="/login"/>)}
+          { loading && <p className="loading-message"> Loading... </p>}
 
-          <NavLink to = "/login"> Log In </NavLink>
+          {!isAuthenticated && <NavLink to = "/login"> Log In </NavLink>}
           <NavLink to = "/DashBoard"> DashBoard </NavLink>
           <NavLink to = "/Profile"> Profie </NavLink>
-          <NavLink to = "/logout"> Log Out</NavLink>
+          {isAuthenticated && <NavLink to = "/logout"> Log Out</NavLink>}
+          
         </nav>
       </header>
 

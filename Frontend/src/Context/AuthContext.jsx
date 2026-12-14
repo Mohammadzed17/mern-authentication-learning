@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext();
 
@@ -7,7 +7,27 @@ export function AuthProvider({children}){
     const [user, setUser] = useState(null);
     const isAuthenticated = user !== null;
 
-    return(<AuthContext.Provider value={{user, setUser, isAuthenticated}}>
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() =>{
+        try{
+            const token = localStorage.getItem("token");
+            const stroredUser = localStorage.getItem("user");
+
+            if( token && stroredUser){
+                setUser(JSON.parse(stroredUser));
+            }
+        }
+        catch(error){
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+        }
+        finally{
+            setLoading(false);
+        }
+    },[]);
+
+    return(<AuthContext.Provider value={{user, setUser, isAuthenticated, loading}}>
         {children}
     </AuthContext.Provider>)
 }

@@ -9,7 +9,7 @@ The objective is to understand how authentication works from the ground up, star
 ### Part 1 — Frontend Authentication
 
 - [x] Context API and global authentication state
-- [ ] Login flow and token handling
+- [x] Login flow and token handling
 - [ ] Protected routes and redirects
 - [ ] Logout and authentication error handling
 
@@ -34,11 +34,29 @@ In this stage, I learned and implemented:
 - Mock login and logout functionality.
 - Basic client-side route protection.
 
-The current implementation uses simulated authentication without a backend or database.
+## Learning 02 — Login Flow and Token Handling
+
+**Status: Completed**
+
+In this stage, I learned and implemented:
+
+- Login flow and mock credential verification.
+- Authentication tokens and localStorage.
+- JSON serialization and deserialization.
+- Restoring authentication state after page refresh.
+- Authentication initialization and loading states.
+- Asynchronous login and error handling.
+- Conditional navigation and authentication-based redirects.
+- Logout and persistent authentication data cleanup.
+
+I also learned about HTTP Authorization headers, Bearer tokens and the security considerations of storing tokens in localStorage.
+
+The current implementation uses mock credentials and tokens to simulate frontend authentication without a backend or database.
 
 ## Tech Stack
 
 **Currently using:**
+
 - React
 - React Router
 - JavaScript
@@ -46,6 +64,7 @@ The current implementation uses simulated authentication without a backend or da
 - Vite
 
 **Upcoming:**
+
 - Node.js
 - Express.js
 - MongoDB and Mongoose

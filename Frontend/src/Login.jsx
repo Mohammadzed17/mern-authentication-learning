@@ -1,42 +1,87 @@
 import { useState } from "react";
 import { useAuth } from "./Context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,  Navigate  } from "react-router-dom";
 
 function Login(){
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
+    const mockUser = {
+        name: "Zed",
+        email: "zed@gmail.com"
+    }
+    const mockPassword = "1234mz";
 
-    const {setUser} = useAuth();
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState("");
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const { setUser, isAuthenticated, loading } = useAuth();
     const navigate = useNavigate();
 
-    function handleNameInput(e){
-        setName(e.target.value)
-    }
     function handleEmailInput(e){
         setEmail(e.target.value)
     }
-
-
-    function handleLogin(e){
-        e.preventDefault();
-        setUser({name, email});
-        
-        navigate("/DashBoard");
+    function handlePasswordInput(e){
+        setPassword(e.target.value)
     }
+
+    const delay = (ms) =>{
+        return new Promise(resolve => setTimeout(resolve,ms))
+    }
+
+    async function handleLogin(e){
+        e.preventDefault();
+        setError("");
+        setIsSubmitting(true);
+        
+        const token = "mock-auth-token";
+
+       try{
+        await delay(2000);
+        if( email === mockUser.email && password === mockPassword){
+
+            localStorage.setItem("user", JSON.stringify(mockUser));
+            localStorage.setItem("token", token);
+
+            setUser(mockUser);
+            navigate("/DashBoard");
+        }
+        else{
+            throw new Error("Invalid Email or Password");
+        }
+       }
+       catch(error){
+        setError(error.message);
+       }
+       finally{
+        setIsSubmitting(false);
+       }
+    }
+    if(loading) {
+    return <p>Loading...</p>;
+    }
+    
+    if(isAuthenticated) {
+    return <Navigate to="/DashBoard" replace />;
+    }
+
+    
     return(
         <>
          <div className="login-from">
             <form onSubmit={handleLogin}>
     
-                <label htmlFor="name">Name: </label>
-                <input type="text" placeholder="Enter Your Name" value={name} onChange={handleNameInput}required/>
-
                 <label htmlFor="email">Email: </label>
-                <input type="email" placeholder="Enter Your Email" value={email} onChange={handleEmailInput} required/>
+                <input type="email" placeholder="Enter Your email" value={email} onChange={handleEmailInput}required/>
 
-                <button type="submit"> Login </button>
+                <label htmlFor="password">Password: </label>
+                <input type="password" placeholder="Enter Your password" value={password} onChange={handlePasswordInput} required/>
+
+                <button type="submit" disabled = {isSubmitting}> {isSubmitting ? "Logging...." : "Log In"} </button>
             </form>
+
+            { error && <p className="login-error-message"> {error} </p>}
          </div>
         </>
     )
