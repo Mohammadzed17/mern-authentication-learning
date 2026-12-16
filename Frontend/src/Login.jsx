@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "./Context/AuthContext";
-import { useNavigate,  Navigate  } from "react-router-dom";
+import { useNavigate,  Navigate, useLocation  } from "react-router-dom";
 
 function Login(){
+
+    const location = useLocation();
+
+    const from = location.state?.from || "/DashBoard";
 
     const mockUser = {
         name: "Zed",
@@ -45,7 +49,7 @@ function Login(){
             localStorage.setItem("token", token);
 
             setUser(mockUser);
-            navigate("/DashBoard");
+            navigate(from, {replace: true});
         }
         else{
             throw new Error("Invalid Email or Password");
@@ -63,7 +67,7 @@ function Login(){
     }
     
     if(isAuthenticated) {
-    return <Navigate to="/DashBoard" replace />;
+    return <Navigate to={from} replace />;
     }
 
     

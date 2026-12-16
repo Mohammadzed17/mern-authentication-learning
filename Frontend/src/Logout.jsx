@@ -4,16 +4,12 @@ import { useAuth } from "./Context/AuthContext"
 
 function Logout(){
     
-    const {isAuthenticated, user, setUser} = useAuth();
+    const {isAuthenticated, user, setUser, logout} = useAuth();
     const navigate = useNavigate();
 
     function handleLogout(){
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-
-        setUser(null);
-        navigate("/login");
+        logout();
+        navigate("/login", { replace: true });
     }
     return(
         <>

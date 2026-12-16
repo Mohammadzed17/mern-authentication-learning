@@ -4,13 +4,6 @@ import { useAuth } from "./Context/AuthContext"
 function DashBoard(){
     const {user, isAuthenticated, loading} = useAuth();
     
-    if (loading) {
-        return <p>Loading...</p>;
-    }
-
-    if(!isAuthenticated){
-        return <Navigate to="/login" replace/>
-    }
     return(
         <>
           <p> This is DashBoaard </p>

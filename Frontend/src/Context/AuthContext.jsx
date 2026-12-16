@@ -9,6 +9,12 @@ export function AuthProvider({children}){
 
     const [loading, setLoading] = useState(true);
 
+    function logout(){
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        
+        setUser(null)
+    }
     useEffect(() =>{
         try{
             const token = localStorage.getItem("token");
@@ -19,15 +25,14 @@ export function AuthProvider({children}){
             }
         }
         catch(error){
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
+            logout();
         }
         finally{
             setLoading(false);
         }
     },[]);
 
-    return(<AuthContext.Provider value={{user, setUser, isAuthenticated, loading}}>
+    return(<AuthContext.Provider value={{user, setUser, isAuthenticated, loading, logout}}>
         {children}
     </AuthContext.Provider>)
 }
