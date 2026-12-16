@@ -10,8 +10,8 @@ The objective is to understand how authentication works from the ground up, star
 
 - [x] Context API and global authentication state
 - [x] Login flow and token handling
-- [ ] Protected routes and redirects
-- [ ] Logout and authentication error handling
+- [x] Protected routes and redirects
+- [x] Logout and authentication error handling
 
 ### Part 2 — Backend Authentication
 
@@ -51,7 +51,36 @@ In this stage, I learned and implemented:
 
 I also learned about HTTP Authorization headers, Bearer tokens and the security considerations of storing tokens in localStorage.
 
-The current implementation uses mock credentials and tokens to simulate frontend authentication without a backend or database.
+## Learning 03 — Protected Routes and Redirects
+
+**Status: Completed**
+
+In this stage, I learned and implemented:
+
+- Reusable ProtectedRoute component.
+- Centralized authentication checks.
+- Nested routes and the `Outlet` component.
+- Removing duplicated authentication logic.
+- Understanding the `useLocation()` hook.
+- Passing and retrieving navigation state.
+- Redirecting users to their originally requested page after login.
+- Managing browser history using `replace`.
+
+## Learning 04 — Logout and Authentication Error Handling
+
+**Status: Completed**
+
+In this stage, I learned and implemented:
+
+- Centralized logout functionality inside AuthProvider.
+- Reusable logout function through Context API.
+- Clearing persistent authentication data.
+- Resetting global authentication state.
+- Handling logout redirects and browser history.
+
+I also learned about token expiration, HTTP 401 and 403 responses, and how the frontend should respond to invalid or expired authentication tokens.
+
+Actual token verification and API authentication error handling will be implemented during backend integration.
 
 ## Tech Stack
 
@@ -72,5 +101,9 @@ The current implementation uses mock credentials and tokens to simulate frontend
 - JSON Web Tokens (JWT)
 
 ## Repository Status
+
+Frontend authentication is complete, including global authentication state, persistent login, reusable protected routes, redirect handling and centralized logout.
+
+The current implementation uses mock credentials and tokens without a backend or database.
 
 This repository is maintained for learning and experimentation rather than production use. It will be updated progressively as I explore and implement new authentication concepts.
