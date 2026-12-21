@@ -15,7 +15,7 @@ The objective is to understand how authentication works from the ground up, star
 
 ### Part 2 — Backend Authentication
 
-- [ ] User registration and password hashing
+- [x] User registration and password hashing
 - [ ] User login and JWT
 - [ ] Authentication middleware and protected APIs
 - [ ] Frontend and backend integration
@@ -82,6 +82,29 @@ I also learned about token expiration, HTTP 401 and 403 responses, and how the f
 
 Actual token verification and API authentication error handling will be implemented during backend integration.
 
+## Learning 05 — User Registration and Password Hashing
+
+**Status: Completed**
+
+In this stage, I learned and implemented:
+
+- Backend authentication setup using Express and MongoDB.
+- User schema and Mongoose model.
+- Email normalization and unique email constraints.
+- User input validation.
+- Password hashing using bcrypt and salt rounds.
+- Password length and byte-limit validation.
+- User registration API using Express Router.
+- Duplicate email detection and MongoDB duplicate key error handling.
+- Appropriate HTTP status codes and safe API responses.
+- Independent backend API testing.
+
+The registration API stores user information in MongoDB with securely hashed passwords and prevents password hashes from being exposed in API responses.
+
+### API Endpoint
+
+`POST /api/auth/register`
+
 ## Tech Stack
 
 **Currently using:**
@@ -91,19 +114,23 @@ Actual token verification and API authentication error handling will be implemen
 - JavaScript
 - CSS
 - Vite
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- bcrypt
+- dotenv
 
 **Upcoming:**
 
-- Node.js
-- Express.js
-- MongoDB and Mongoose
-- bcrypt
 - JSON Web Tokens (JWT)
 
 ## Repository Status
 
 Frontend authentication is complete, including global authentication state, persistent login, reusable protected routes, redirect handling and centralized logout.
 
-The current implementation uses mock credentials and tokens without a backend or database.
+Backend authentication is currently in progress. User registration and password hashing have been implemented, while user login, JWT verification, protected APIs and frontend-backend integration are upcoming.
+
+The frontend currently uses mock credentials and tokens independently of the backend.
 
 This repository is maintained for learning and experimentation rather than production use. It will be updated progressively as I explore and implement new authentication concepts.
