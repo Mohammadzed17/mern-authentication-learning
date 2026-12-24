@@ -13,6 +13,10 @@ app.use((req,res,next) =>{
 });
 
 async function main(){
+    if(!process.env.JWT_SECRET || !process.env.JWT_EXPIRES_IN){
+        throw new Error("JWT configuration is missing");
+    }
+
     await mongoose.connect(process.env.MONGODB_URL);
 
     app.listen(port, () =>{

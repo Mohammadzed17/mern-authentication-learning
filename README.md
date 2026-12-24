@@ -16,7 +16,7 @@ The objective is to understand how authentication works from the ground up, star
 ### Part 2 — Backend Authentication
 
 - [x] User registration and password hashing
-- [ ] User login and JWT
+- [x] User login and JWT
 - [ ] Authentication middleware and protected APIs
 - [ ] Frontend and backend integration
 
@@ -101,13 +101,38 @@ In this stage, I learned and implemented:
 
 The registration API stores user information in MongoDB with securely hashed passwords and prevents password hashes from being exposed in API responses.
 
-### API Endpoint
+## Learning 06 — User Login and JWT Authentication
 
-`POST /api/auth/register`
+**Status: Implementation Completed**
+
+In this stage, I learned and implemented:
+
+- Real user login flow and credential verification.
+- Login input validation and email normalization.
+- Explicit password hash retrieval using `.select("+password")`.
+- Password verification using `bcrypt.compare()`.
+- Generic error responses for invalid credentials.
+- JWT structure, including header, payload and signature.
+- JWT generation using the `jsonwebtoken` package.
+- Token signing using the HS256 algorithm.
+- JWT secret management using environment variables.
+- Token expiration configuration.
+- JWT configuration validation during server startup.
+- Safe login responses containing authentication tokens and user information.
+- Login API testing and HTTP status code handling.
+
+The backend now verifies registered user credentials and generates signed authentication tokens after successful login.
+
+JWT verification will be implemented in authentication middleware during the next stage.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Verify credentials and generate a JWT |
 
 ## Tech Stack
-
-**Currently using:**
 
 - React
 - React Router
@@ -120,16 +145,15 @@ The registration API stores user information in MongoDB with securely hashed pas
 - Mongoose
 - bcrypt
 - dotenv
-
-**Upcoming:**
-
 - JSON Web Tokens (JWT)
 
 ## Repository Status
 
 Frontend authentication is complete, including global authentication state, persistent login, reusable protected routes, redirect handling and centralized logout.
 
-Backend authentication is currently in progress. User registration and password hashing have been implemented, while user login, JWT verification, protected APIs and frontend-backend integration are upcoming.
+Backend authentication currently supports user registration, password hashing, credential verification and JWT generation.
+
+Authentication middleware, protected backend APIs and frontend-backend integration are upcoming.
 
 The frontend currently uses mock credentials and tokens independently of the backend.
 
