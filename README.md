@@ -243,7 +243,7 @@ All planned authentication learning stages have been completed.
 The application supports real user registration, password hashing, login, JWT-based authentication, protected backend APIs, protected frontend routes, authentication state restoration and centralized logout.
 
 The mock frontend authentication system has been replaced with real backend authentication.
-
+ 
 This repository was created for learning and experimentation rather than production use. Advanced authentication features such as refresh tokens, HTTP-only cookie-based token storage, server-side token revocation, rate limiting and additional security hardening are outside the scope of this implementation.
 
 This project serves as the foundation for implementing authentication in future full-stack applications.
