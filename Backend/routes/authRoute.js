@@ -2,6 +2,7 @@ import express from "express";
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -88,7 +89,6 @@ router.post("/login", async (req,res) =>{
 
     try{
 
-    
     const {email, password} = req.body ?? {};
 
     // validate data 
@@ -161,4 +161,32 @@ router.post("/login", async (req,res) =>{
 
 });
 
+router.get("/profile", authMiddleware, async (req,res,next) =>{
+
+    try{
+        const user = await User.findById(req.user.id).select("name email");
+
+        if(!user){
+            return res.status(401).json({
+                message: "User no longer exist"
+            });
+        }
+
+        res.status(200).json({
+            message: "Successfully retrived Profile Data",
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        })
+    }
+    catch(error){
+        console.error(error.message);
+
+        return res.status(500).json({
+            message: "Internal Server Error"
+        });
+    }
+})
 export default router

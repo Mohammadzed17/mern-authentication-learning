@@ -17,7 +17,7 @@ The objective is to understand how authentication works from the ground up, star
 
 - [x] User registration and password hashing
 - [x] User login and JWT
-- [ ] Authentication middleware and protected APIs
+- [x] Authentication middleware and protected APIs
 - [ ] Frontend and backend integration
 
 ## Learning 01 — Context API
@@ -80,7 +80,7 @@ In this stage, I learned and implemented:
 
 I also learned about token expiration, HTTP 401 and 403 responses, and how the frontend should respond to invalid or expired authentication tokens.
 
-Actual token verification and API authentication error handling will be implemented during backend integration.
+Backend token verification has now been implemented. Frontend handling of real authentication API responses will be completed during full-stack integration.
 
 ## Learning 05 — User Registration and Password Hashing
 
@@ -103,7 +103,7 @@ The registration API stores user information in MongoDB with securely hashed pas
 
 ## Learning 06 — User Login and JWT Authentication
 
-**Status: Implementation Completed**
+**Status: Completed**
 
 In this stage, I learned and implemented:
 
@@ -112,6 +112,7 @@ In this stage, I learned and implemented:
 - Explicit password hash retrieval using `.select("+password")`.
 - Password verification using `bcrypt.compare()`.
 - Generic error responses for invalid credentials.
+- Session-based versus token-based authentication concepts.
 - JWT structure, including header, payload and signature.
 - JWT generation using the `jsonwebtoken` package.
 - Token signing using the HS256 algorithm.
@@ -121,16 +122,40 @@ In this stage, I learned and implemented:
 - Safe login responses containing authentication tokens and user information.
 - Login API testing and HTTP status code handling.
 
-The backend now verifies registered user credentials and generates signed authentication tokens after successful login.
+The backend verifies registered user credentials and generates signed authentication tokens after successful login.
 
-JWT verification will be implemented in authentication middleware during the next stage.
+## Learning 07 — Authentication Middleware and Protected APIs
+
+**Status: Completed**
+
+In this stage, I learned and implemented:
+
+- Reusable authentication middleware using Express.
+- Authentication middleware and request lifecycle.
+- Authorization header retrieval and validation.
+- Bearer token extraction.
+- JWT verification using `jwt.verify()`.
+- MongoDB ObjectId format validation.
+- Attaching authenticated user identity to `req.user`.
+- Middleware execution and control flow using `next()`.
+- JWT expiration and authentication error handling.
+- Public and protected backend routes.
+- Protected profile API implementation.
+- Retrieving authenticated user information from MongoDB.
+- Safe profile responses without sensitive information.
+- Protected API testing.
+
+I also learned about resource ownership, backend authorization, ownership-based database queries and the prevention of unauthorized access to private user resources.
+
+The backend now supports JWT-based authentication for protected APIs through reusable authentication middleware.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Verify credentials and generate a JWT |
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/api/auth/register` | Register a new user | Public |
+| POST | `/api/auth/login` | Verify credentials and generate a JWT | Public |
+| GET | `/api/auth/profile` | Retrieve authenticated user profile | Required |
 
 ## Tech Stack
 
@@ -151,10 +176,10 @@ JWT verification will be implemented in authentication middleware during the nex
 
 Frontend authentication is complete, including global authentication state, persistent login, reusable protected routes, redirect handling and centralized logout.
 
-Backend authentication currently supports user registration, password hashing, credential verification and JWT generation.
-
-Authentication middleware, protected backend APIs and frontend-backend integration are upcoming.
+Core backend authentication is also complete, including user registration, password hashing, credential verification, JWT generation, authentication middleware and protected APIs.
 
 The frontend currently uses mock credentials and tokens independently of the backend.
+
+The final learning stage will focus on connecting the React frontend to the Express backend and implementing complete end-to-end MERN authentication.
 
 This repository is maintained for learning and experimentation rather than production use. It will be updated progressively as I explore and implement new authentication concepts.
