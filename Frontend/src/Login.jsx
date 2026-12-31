@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "./Context/AuthContext";
-import { useNavigate,  Navigate, useLocation  } from "react-router-dom";
+import { useNavigate,  Navigate, useLocation, NavLink  } from "react-router-dom";
 
 function Login(){
 
@@ -8,19 +8,13 @@ function Login(){
 
     const from = location.state?.from || "/DashBoard";
 
-    const mockUser = {
-        name: "Zed",
-        email: "zed@gmail.com"
-    }
-    const mockPassword = "1234mz";
-
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const { setUser, isAuthenticated, loading } = useAuth();
+    const { setUser, isAuthenticated, loading, apiUrl} = useAuth();
     const navigate = useNavigate();
 
     function handleEmailInput(e){
@@ -30,30 +24,30 @@ function Login(){
         setPassword(e.target.value)
     }
 
-    const delay = (ms) =>{
-        return new Promise(resolve => setTimeout(resolve,ms))
-    }
-
     async function handleLogin(e){
         e.preventDefault();
         setError("");
         setIsSubmitting(true);
-        
-        const token = "mock-auth-token";
 
        try{
-        await delay(2000);
-        if( email === mockUser.email && password === mockPassword){
+        const response = await fetch(`${apiUrl}/api/auth/login`,{
+            method: "POST",
+            headers: {
+                "Content-Type" : "application/json"
+            },
+            body:JSON.stringify({
+                email, password
+            })
+        });
 
-            localStorage.setItem("user", JSON.stringify(mockUser));
-            localStorage.setItem("token", token);
+        const data = await response.json();
 
-            setUser(mockUser);
-            navigate(from, {replace: true});
+        if(!response.ok){
+            throw new Error( data.message || "login Failed");
         }
-        else{
-            throw new Error("Invalid Email or Password");
-        }
+
+        localStorage.setItem("token", data.token);
+        setUser(data.user);
        }
        catch(error){
         setError(error.message);
@@ -70,19 +64,19 @@ function Login(){
     return <Navigate to={from} replace />;
     }
 
-    
     return(
         <>
          <div className="login-from">
             <form onSubmit={handleLogin}>
     
                 <label htmlFor="email">Email: </label>
-                <input type="email" placeholder="Enter Your email" value={email} onChange={handleEmailInput}required/>
+                <input type="email" id = "email" placeholder="Enter Your email" value={email} onChange={handleEmailInput}required/>
 
                 <label htmlFor="password">Password: </label>
-                <input type="password" placeholder="Enter Your password" value={password} onChange={handlePasswordInput} required/>
+                <input type="password" id = "password" placeholder="Enter Your password" value={password} onChange={handlePasswordInput} required/>
 
                 <button type="submit" disabled = {isSubmitting}> {isSubmitting ? "Logging...." : "Log In"} </button>
+                <NavLink to = "/registration" replace> Create An Account </NavLink>
             </form>
 
             { error && <p className="login-error-message"> {error} </p>}

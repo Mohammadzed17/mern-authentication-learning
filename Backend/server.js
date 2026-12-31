@@ -3,9 +3,14 @@ import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import authRoute from "./routes/authRoute.js"
 import 'dotenv/config';
+import cors from "cors";
 
 const app = express();
 const port = process.env.PORT;
+
+app.use(cors({
+    origin: process.env.FRONTEND_URL
+}));
 
 app.use((req,res,next) =>{
     console.log(`${req.method} ${req.path} ${new Date().toLocaleTimeString()}`);

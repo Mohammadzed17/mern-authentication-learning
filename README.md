@@ -1,8 +1,10 @@
 # MERN Authentication Learning
 
-This repository documents my journey of learning and implementing authentication in the MERN stack.
+This repository documents my journey of learning and implementing authentication in the MERN stack, from fundamental authentication concepts to complete frontend and backend integration.
 
-The objective is to understand how authentication works from the ground up, starting with frontend authentication state management and gradually moving towards secure backend authentication and full-stack integration.
+The objective of this repository is to understand how authentication works from first principles and implement a functional JWT-based authentication system using React, Node.js, Express.js and MongoDB.
+
+**Project Status: Completed — December 31, 2026**
 
 ## Learning Progress
 
@@ -18,7 +20,7 @@ The objective is to understand how authentication works from the ground up, star
 - [x] User registration and password hashing
 - [x] User login and JWT
 - [x] Authentication middleware and protected APIs
-- [ ] Frontend and backend integration
+- [x] Frontend and backend integration
 
 ## Learning 01 — Context API
 
@@ -80,7 +82,7 @@ In this stage, I learned and implemented:
 
 I also learned about token expiration, HTTP 401 and 403 responses, and how the frontend should respond to invalid or expired authentication tokens.
 
-Backend token verification has now been implemented. Frontend handling of real authentication API responses will be completed during full-stack integration.
+Real backend token verification and frontend authentication error handling were implemented during the subsequent learning stages.
 
 ## Learning 05 — User Registration and Password Hashing
 
@@ -147,7 +149,31 @@ In this stage, I learned and implemented:
 
 I also learned about resource ownership, backend authorization, ownership-based database queries and the prevention of unauthorized access to private user resources.
 
-The backend now supports JWT-based authentication for protected APIs through reusable authentication middleware.
+The backend supports JWT-based authentication for protected APIs through reusable authentication middleware.
+
+## Learning 08 — Frontend and Backend Integration
+
+**Status: Completed**
+
+In this final stage, I learned and implemented:
+
+- Connecting the React frontend to the Express backend.
+- CORS configuration for frontend and backend communication.
+- API URL configuration using Vite environment variables.
+- Registration form integration with the real backend API.
+- Login form integration and removal of mock authentication.
+- Handling asynchronous API requests using the Fetch API.
+- Storing backend-generated JWTs in localStorage.
+- Updating global authentication state using real backend responses.
+- Sending authenticated requests using Authorization headers and Bearer tokens.
+- Retrieving authenticated user information through the protected Profile API.
+- Backend-validated authentication state restoration after page refresh.
+- Authentication loading states and protected route handling.
+- Centralized logout and invalid or expired token handling.
+- Registration, login and protected API error handling.
+- Manual testing of the integrated authentication workflow.
+
+The frontend and backend now work together as a complete JWT-based MERN authentication learning application.
 
 ## API Endpoints
 
@@ -157,29 +183,67 @@ The backend now supports JWT-based authentication for protected APIs through reu
 | POST | `/api/auth/login` | Verify credentials and generate a JWT | Public |
 | GET | `/api/auth/profile` | Retrieve authenticated user profile | Required |
 
+## Authentication Flow
+
+1. A user registers through the React frontend.
+2. The Express backend validates the submitted information, hashes the password using bcrypt and stores the user in MongoDB.
+3. The user logs in using their registered credentials.
+4. The backend verifies the credentials and generates a signed JWT.
+5. The frontend stores the token and updates the global authentication state.
+6. Protected API requests include the JWT in the Authorization header.
+7. Authentication middleware verifies the token and attaches the authenticated user identity to the request.
+8. The protected API retrieves and returns the authenticated user's information.
+9. After a page refresh, AuthProvider validates the stored token through the backend and restores authentication state.
+10. Logout clears locally stored authentication data and resets global user state.
+
 ## Tech Stack
+
+### Frontend
 
 - React
 - React Router
 - JavaScript
 - CSS
 - Vite
+- Context API
+- Fetch API
+
+### Backend
+
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - bcrypt
-- dotenv
 - JSON Web Tokens (JWT)
+- dotenv
+- CORS
+
+## Key Learning Outcomes
+
+Through this repository, I developed an understanding of:
+
+- Authentication versus authorization.
+- Password hashing and credential verification.
+- Session-based versus token-based authentication.
+- JWT generation, verification and expiration.
+- Frontend and backend route protection.
+- Global authentication state management.
+- Authentication middleware and request lifecycle.
+- Backend-validated authentication persistence.
+- Secure handling of user information in API responses.
+- Full-stack authentication integration.
 
 ## Repository Status
 
-Frontend authentication is complete, including global authentication state, persistent login, reusable protected routes, redirect handling and centralized logout.
+**Completed — December 31, 2026**
 
-Core backend authentication is also complete, including user registration, password hashing, credential verification, JWT generation, authentication middleware and protected APIs.
+All planned authentication learning stages have been completed.
 
-The frontend currently uses mock credentials and tokens independently of the backend.
+The application supports real user registration, password hashing, login, JWT-based authentication, protected backend APIs, protected frontend routes, authentication state restoration and centralized logout.
 
-The final learning stage will focus on connecting the React frontend to the Express backend and implementing complete end-to-end MERN authentication.
+The mock frontend authentication system has been replaced with real backend authentication.
 
-This repository is maintained for learning and experimentation rather than production use. It will be updated progressively as I explore and implement new authentication concepts.
+This repository was created for learning and experimentation rather than production use. Advanced authentication features such as refresh tokens, HTTP-only cookie-based token storage, server-side token revocation, rate limiting and additional security hardening are outside the scope of this implementation.
+
+This project serves as the foundation for implementing authentication in future full-stack applications.

@@ -197,6 +197,214 @@ header + * {
     padding: 1.5rem;
   }
 }
+
+
+@keyframes regCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.registration-form {
+  max-width: 440px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: var(--surface-card, #ffffff);
+  border: 1px solid var(--line-subtle, #e2e8f0);
+  border-top: 4px solid var(--indigo, #4338ca);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(24, 32, 50, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: regCardIn 0.25s ease-out;
+}
+
+.registration-form label {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-primary, #182032);
+}
+
+.registration-form input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink-primary, #182032);
+  background-color: var(--bg-canvas, #f4f6fb);
+  border: 1.5px solid var(--line-subtle, #e2e8f0);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.registration-form input::placeholder {
+  color: var(--ink-secondary, #58657d);
+  opacity: 0.75;
+}
+
+.registration-form input:focus {
+  background-color: var(--surface-card, #ffffff);
+  border-color: var(--indigo, #4338ca);
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+  transform: translateY(-1px);
+}
+
+.registration-form button[type="submit"] {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--indigo, #4338ca);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.registration-form button[type="submit"]:hover {
+  background-color: var(--indigo-hover, #3730a3);
+  box-shadow: 0 6px 16px rgba(67, 56, 202, 0.24);
+  transform: translateY(-1px);
+}
+
+.registration-form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 500px) {
+  .registration-form {
+    margin: 1.5rem 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-form,
+  .registration-form input,
+  .registration-form button[type="submit"] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes regFeedbackIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.registration-form button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Feedback <p> elements rendered right after .registration-form */
+.registration-form + p {
+  max-width: 440px;
+  margin: 0.85rem auto 0;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  animation: regFeedbackIn 0.22s ease-out;
+}
+
+/* Success message (second <p> when both exist, or pair with error styling) */
+.registration-form + p + p {
+  color: var(--indigo, #4338ca);
+  background-color: var(--surface-tint, #eef1ff);
+  border: 1px solid rgba(67, 56, 202, 0.25);
+}
+
+/* Default first <p> styled as error; override when only success is shown by adding a className */
+.registration-form + p:not(.reg-success) {
+  color: var(--amber, #d97706);
+  background-color: var(--amber-soft, #fef3c7);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.registration-form + p.reg-success,
+.registration-form + p + p.reg-success {
+  color: var(--indigo, #4338ca);
+  background-color: var(--surface-tint, #eef1ff);
+  border: 1px solid rgba(67, 56, 202, 0.25);
+}
+
+@media (max-width: 500px) {
+  .registration-form + p {
+    margin: 0.75rem 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-form + p {
+    animation: none;
+  }
+}
+
+/* Create Account link inside Login form */
+.login-from form a {
+  margin-top: 0.35rem;
+  padding: 0.65rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--indigo, #4338ca);
+  background-color: var(--surface-tint, #eef1ff);
+  border: 1px solid rgba(67, 56, 202, 0.22);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.login-from form a:hover {
+  background-color: rgba(67, 56, 202, 0.12);
+  border-color: rgba(67, 56, 202, 0.4);
+  transform: translateY(-1px);
+}
+
+.login-from form a:active {
+  transform: scale(0.98);
+}
+
+/* Auth-loading guard screen inside route view */
+header + * p:only-child {
+  max-width: 440px;
+  margin: 3rem auto;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--indigo, #4338ca);
+  background-color: var(--surface-tint, #eef1ff);
+  border: 1px solid rgba(67, 56, 202, 0.2);
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-from form a {
+    transition: none;
+  }
+}
+
 p {
   max-width: 600px;
   margin: 3rem auto;
